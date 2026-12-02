@@ -12,7 +12,7 @@ description: "What information Easy NAS Photo Viewer handles, where it is stored
 # Privacy Policy
 
 **Applies to**: Easy NAS Photo Viewer (iOS)
-**Last updated**: 2026-11-03 **Version**: 2.0
+**Last updated**: 2026-12-02 **Version**: 2.1
 
 ---
 
@@ -138,9 +138,9 @@ As described in common §3.1, these items are stored for this device only; they 
 
 ### What goes to iCloud (common §4)
 
-This app syncs 13 preference keys via the iCloud Key-Value Store:
+This app syncs 14 preference keys via the iCloud Key-Value Store:
 
-- Synced keys: appearance (light/dark), grid column count, default upload folder path, NAS sort field, sort direction, folder view mode (grid/list), automatic renaming on filename conflict, active profile identifier (UUID), video skip interval (seconds), default playback engine, whether to show the playback engine picker, autoplay next video, and slideshow interval.
+- Synced keys: appearance (light/dark), grid column count, default upload folder path, NAS sort field, sort direction, folder view mode (grid/list), automatic renaming on filename conflict, active profile identifier (UUID), video skip interval (seconds), default playback engine, whether to show the playback engine picker, autoplay next video, slideshow interval, and slideshow layout (one at a time or collage).
 - Not synced: passwords and other credentials, the contents of photos, videos, or documents, video resume positions, last browsed folder, recent folder history, and diagnostic logs (the last browsed location and recent folders are device-specific states and are intentionally excluded).
 
 The iCloud Key-Value Store container identifier is `$(TeamIdentifierPrefix)com.jjnasphoto.app`, which is isolated to this app.
@@ -177,7 +177,17 @@ In all three cases, traffic goes solely to your own server and crosses the inter
 | Photos (read and write) | `NSPhotoLibraryUsageDescription` | Used when you open the Photos "Library" or "Albums" under "This iPhone" to view your photos and videos and upload the ones you choose to your NAS, and when you download NAS photos into an album you choose. iOS asks once the first time; if you allow only selected photos, only those are shown. The app never deletes or edits items in Photos. |
 | Local Network | `NSLocalNetworkUsageDescription` | Used to connect to a NAS, SMB, or SFTP server on a private IP address (e.g., 192.168.x.x). iOS prompts once the first time a local network address is contacted. |
 
-No other permissions—such as location, contacts, microphone, camera, health, notifications, or tracking (ATT)—are requested.
+No other permissions—such as location, contacts, microphone, camera, health, or tracking (ATT)—are requested.
+For notifications the app asks only for **quiet (provisional) delivery**, which shows no permission prompt. It is used only to leave the result of a bulk upload from Photos to the NAS in Notification Center when the upload finishes or is suspended (for example "Upload suspended · n / N done"). The notification text is created on the device and is not sent anywhere. You can turn it off in Settings › Notifications.
+
+**Bulk upload from Photos to the NAS (added in 1.2.1)**:
+- **The running job file (on the device)**: so that an upload can resume after the app is closed or the screen is locked, the one running job is kept in the app's own storage (`Application Support/PhotoUploadJobs/`). It holds, for each photo to upload, the Photos identifier, the iCloud identifier, the file name, the size, the progress state and any failure reason, plus the destination NAS folder path. It is deleted when the job is closed and is not synced to iCloud.
+- **The upload record in the NAS folder (your NAS)**: in each NAS folder that photos are uploaded to, the app keeps a hidden file `.easynas-uploads.json`, so the same photo is not uploaded twice and "Find Missing Photos" can tell which photos are not there yet. Each entry holds the iCloud identifier (or, if there is none, that device's Photos identifier), the original file name in Photos, the name written on the NAS, the file size, a SHA-256 hash, the upload time and the uploading device's name (the device name, model and iOS version that iOS gives the app). This file is stored **only on your NAS** and is never sent to the developer or any third party. Anyone else who can see that NAS folder (for example other accounts on the NAS) can see this file too. Deleting it in DSM File Station removes only the record; the photos stay.
+- **Upload folder per album (on the device)**: to offer it as the default folder in "Find Missing Photos", the NAS folder an album was first uploaded to is kept with the album identifier in this device's app settings (not synced to iCloud).
+- **"Find Missing Photos"**: without downloading any originals, it compares only Photos identifiers and file names with the NAS folder listing and the upload record, on the device.
+- **Continuing in the background**: on iOS 26 or later the app uses iOS continued processing (`BGContinuedProcessingTask`) so the upload goes on after you leave the app. Progress appears on the Lock Screen and in the Dynamic Island; the app sends no information to Apple or the developer through it.
+
+**Slideshow and collage (added in 1.2.1)**: when a slideshow starts, a sheet asks for the interval and the layout (one at a time or collage); the choice is remembered as one of the synced preferences above. A collage is laid out in the device's memory from photos scaled to the screen; collage images are never saved or sent anywhere.
 
 **Photos library and albums (added 2026-10-28)**: photos and videos in the Photos app are read only on your device, and only the items you choose are uploaded, to **the NAS you configured**. For an upload the original (downloaded by iOS if it is only in iCloud) is written to a temporary local file, handed to the background upload and deleted when the transfer ends. No photo, album name, location or other Photos content is sent to the developer or any third party; thumbnails are kept only briefly in memory. Downloading NAS photos into an album adds new items to Photos (items in an album are also in your Library).
 
