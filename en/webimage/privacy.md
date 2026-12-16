@@ -12,7 +12,7 @@ description: "What information Easy Web Image Collector handles, where it is sto
 # Privacy Policy
 
 **Applies to**: Easy Web Image Collector (iOS)
-**Last updated**: 2026-11-03 **Version**: 2.0
+**Last updated**: 2026-12-16 **Version**: 3.0
 
 ---
 
@@ -22,14 +22,14 @@ The developer does not collect any user data.
 
 There is no developer-operated server, and the app has no network connection to the developer. Your data moves between your device and the servers or websites you choose to connect to. The developer has no access to it.
 
-The app has no ads, and every feature is free. It does not track you and never asks for App Tracking Transparency (ATT) permission. The only in-app purchases are optional donations to support development, processed by Apple's App Store (§6.1).
+Every feature is free. The app shows a full-screen Google AdMob ad right before certain actions, and the advertising SDK built into the app (Google Mobile Ads) may send some information to Google to serve ads (§6.1). If you buy Remove Ads in Settings › Remove Ads, no ads appear; payment is processed by Apple's App Store (§6.2). Your files, photos, server details and the websites you visit are never passed to the advertising SDK.
 
 ## 2. Principles
 
-- **No tracking.** The app contains no advertising, analytics or tracking SDKs and never requests App Tracking Transparency permission. The app's code never reads the advertising identifier (IDFA) or any other device identifier.
+- **One advertising SDK only.** Ads are shown with the Google Mobile Ads SDK (including Google's UMP consent form). The app contains no other analytics or tracking SDKs (§6.1).
 - **No analytics or crash-reporting SDKs.** The app does not include any third-party analytics or crash-reporting libraries.
 - **No data is sent to the developer.** Usage history, device information, error reports, and purchase details are never transmitted to the developer.
-- **No sale or sharing of user data.** Because the developer does not collect or hold any user data, nothing is sold or shared with third parties.
+- **No sale of user data.** The developer does not hold any user data at all. What the advertising SDK sends to Google is described in §6.1.
 
 ## 3. What the app stores on your device
 
@@ -78,15 +78,23 @@ If you attach a diagnostic log to a support email, please note that the informat
 
 ## 6. Who the app talks to
 
-The app makes network connections only to destinations that you configure or open yourself, as well as Apple's App Store for processing in-app purchases (donations, §6.1). User-configured destinations vary by app and are listed in the per-app section.
+The app makes network connections only to destinations that you configure or open yourself, to Google for ads (§6.1), and to Apple's App Store for processing Remove Ads purchases (§6.2). User-configured destinations vary by app and are listed in the per-app section.
 
 Across all three apps, there is no developer-operated server, and the app never sends requests to the developer.
 
-### 6.1 In-app purchases (donations) — Apple App Store
+### 6.1 Ads and tracking — Google AdMob
 
-- Every feature is free and there are no ads. In Settings > Support Development you can make one of three optional donations (Small Donation, Donation, Big Donation — consumable in-app purchases) to support development. A donation unlocks nothing; the screen simply says thank you.
-- All payments are processed by Apple through the App Store. Neither the app nor the developer receives your payment details, credit card number, Apple ID, or any other personal information about the buyer.
-- The app does not record donations anywhere — not on the device, in the Keychain, or in iCloud.
+- **Where ads appear**: A full-screen ad (interstitial) appears right before you start certain actions. Which actions is explained in the per-app section. No ad appears when you open the app. When you close the ad, the action continues; if no ad can be loaded (for example, when offline), the action goes ahead without an ad.
+- **What Google receives**: To show ads, the Google Mobile Ads SDK may send Google the following: the advertising identifier (IDFA — only if you allow tracking), device and OS information, approximate location inferred from the IP address, ad impressions and clicks, and diagnostic and performance data. Your files, photos, server addresses, accounts and the websites you visit are never sent.
+- **Tracking permission (ATT)**: At first launch, iOS asks whether to allow tracking. If you allow it, ads may use the advertising identifier to be more relevant; otherwise non-personalized ads are shown without it. The number of ads and the app's features are the same either way. You can change this at any time in Settings › Privacy & Security › Tracking.
+- **Consent (e.g. EEA/UK)**: Where required by law (the European Economic Area, the United Kingdom, Switzerland, etc.), Google's consent form appears first; you can change your choice in the app's Settings › Remove Ads › "Ad Privacy Choices".
+- Information Google receives is handled under the [Google Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
+
+### 6.2 Remove Ads (in-app purchases) — Apple App Store
+
+- Every feature is free. In Settings › Remove Ads you can buy Remove Ads for 1 Month or 1 Year (auto-renewable subscriptions) or Forever (one-time purchase) to turn ads off. While Remove Ads is active, the ad SDK does not request ads.
+- Payment, renewal and cancellation are handled by Apple's App Store. You can manage or cancel a subscription in your device's Settings › Apple Account › Subscriptions. Neither the app nor the developer receives your payment details, credit card number or Apple ID.
+- The app checks your purchase only on the device with StoreKit and does not record it separately in the Keychain or iCloud. Remove Ads applies only to the app in which you bought it.
 
 ## 7. Security
 
@@ -98,15 +106,16 @@ Across all three apps, there is no developer-operated server, and the app never 
 
 ## 8. Children's privacy (COPPA)
 
-The developer does not collect personal information from anyone, including children under the age of 13, and the app is not directed at children. The app has no ads and no tracking; all data remains on your device and the servers you connect to.
+The developer does not collect personal information from anyone, including children under the age of 13, and the app is not directed at children. Your files and server details remain on your device and the servers you connect to. What the advertising SDK sends is described in §6.1.
 
 ## 9. Your control and how to delete data
 
 - **Uninstalling the app**: Deleting the app removes its local sandbox files and preferences. If the app uses a shared storage container with another app from this developer, files in that shared container remain on the device as long as any sibling app using it stays installed (see the per-app section). For Keychain retention details, see §3.1.
 - **Clearing data within the app**: You can delete stored data directly from the app's Settings screen. Available deletion options and their menu locations are listed in the per-app section.
 - **Disabling iCloud settings sync**: Open iOS Settings > [your name] > iCloud, and turn off iCloud access for this app.
+- **Ad tracking and consent**: You can turn off tracking in your device's Settings › Privacy & Security › Tracking; in consent regions you can change your consent in the app's Settings › Remove Ads › "Ad Privacy Choices".
 
-Because the developer does not store any personal data, there are no user records held by the developer to access, correct, or delete.
+Because the developer does not store any personal data, there are no user records held by the developer to access, correct, or delete. Your rights regarding ad information received by Google are governed by the Google Privacy Policy (§6.1).
 
 ## 10. Changes to this policy
 
@@ -125,7 +134,7 @@ If material changes are made to this policy, they will be noted in the App Store
 
 This app does not include any NAS features. It does not connect to a Synology NAS or any other external storage server, and it has no login, account, or profile settings. Because there is no developer-operated server either, the app never sends requests to the developer and works right after installation without any setup.
 
-The app connects only to the websites you open yourself, along with Apple's App Store for in-app purchases (donations), shared by all three apps. As a web browser, it connects to the URLs you enter in the address bar, the search engine you select in Settings, and the image URLs referenced on the pages you visit. Full details are listed in §D below.
+The app connects only to the websites you open yourself, along with Google for ads (shared policy §6.1) and Apple's App Store for Remove Ads purchases (shared policy §6.2), shared by all three apps. As a web browser, it connects to the URLs you enter in the address bar, the search engine you select in Settings, and the image URLs referenced on the pages you visit. Full details are listed in §D below.
 
 ### B. Shared policy §3.1 — what this app puts in the Keychain
 
@@ -149,12 +158,13 @@ To highlight already-saved images with a green outline on web pages, the app kee
 
 ### D. Shared policy §6 — who the app talks to
 
-This app communicates primarily with websites you open directly, limited to the following four cases:
+This app communicates primarily with websites you open directly, limited to the following five cases:
 
 1. **Web addresses you enter**: The app connects to the URL typed into the address bar.
 2. **Search queries you enter**: Queries typed into the address bar are sent to the search engine selected in Settings (Google, DuckDuckGo, or Bing; Google is the default).
 3. **Image downloads**: When you save an image from a page opened via (1) or (2), the app downloads the image file directly from that image's URL. It does not send image requests to any other destination.
-4. **In-app purchases (donations)**: Shared across all three apps, the app connects to Apple's App Store to process in-app purchases (see shared policy §6.1).
+4. **Ads (Google AdMob)**: Shared across all three apps, the app connects to Google for ads (see shared policy §6.1). In this app, a full-screen ad appears **right before the images you picked with the lightning-bolt button are downloaded with the toolbar "Download" button**. No ad appears when you open the app. The ad SDK is never given the addresses of the websites you visit or the images you download.
+5. **Remove Ads (in-app purchases)**: Shared across all three apps, the app connects to Apple's App Store to process Remove Ads purchases (see shared policy §6.2). Remove Ads bought in this app applies only to this app.
 
 There is no developer-operated server and no network connection for analytics or crash reporting.
 
@@ -163,22 +173,26 @@ There is no developer-operated server and no network connection for analytics or
 | Permission | Info.plist key | What it is actually for |
 |---|---|---|
 | Photos (add only) | `NSPhotoLibraryAddUsageDescription` | Requested only when you tap "Save to Photos" in the image viewer to add that single image to your photo library. The app never reads your photo library and contains no read-permission key. |
+| Tracking (ATT) | `NSUserTrackingUsageDescription` | Asked once at first launch, while the app is on screen. If you allow it, ads may be more relevant; otherwise non-personalized ads are shown. The number of ads and the app's features are the same (shared policy §6.1). |
 
 Downloaded images are saved to the app's Downloads folder (§H) by default and are added to the iOS Photos app only when you explicitly choose "Save to Photos" in the viewer. The app does not send notifications.
 
-- **Permissions never requested**: photo library read access, notifications, camera, microphone, location, contacts, calendar, health data, local network access, or tracking (ATT).
+- **Permissions never requested**: photo library read access, notifications, camera, microphone, location, contacts, calendar, health data, or local network access.
 
 As a general-purpose web browser, the app enables `NSAllowsArbitraryLoads` (App Transport Security exception) solely so that you can open websites that do not yet support HTTPS. It is not used for any developer server or private hardware. Any website whose TLS certificate fails validation remains blocked unless you explicitly approve that host, in which case its fingerprint is saved in the Keychain store described in §B.
 
 Accordingly, the only scenario where unencrypted HTTP is used in this app (under shared policy §7) is when you visit an HTTP website yourself. Because no traffic is ever sent to the developer, no unencrypted traffic goes to the developer either.
 
-### F. Third-party libraries — **none**
+### F. Third-party libraries — **ad SDKs only**
 
-This app does not link any third-party open-source libraries and does not use CocoaPods. All app code is written for this project or relies on standard Apple system frameworks.
+The only external libraries this app links are Google's two SDKs for ads; it does not use CocoaPods. All other code is written for this project or relies on standard Apple system frameworks.
 
-It also contains no advertising, analytics, or crash-reporting SDKs.
+| Library | Version | Purpose |
+|---|---|---|
+| Google Mobile Ads SDK | 13.13.0 | Full-screen ads (shared policy §6.1) |
+| Google User Messaging Platform (UMP) | 3.1.0 | Ad consent form in regions where the law requires it |
 
-You can also view this information in the app under Settings > About > Open Source Licenses.
+What these SDKs send to Google is described in shared policy §6.1. The app contains no third-party analytics or crash-reporting SDKs.
 
 ### G. Shared policy §9 — what you can delete in this app
 
