@@ -12,7 +12,7 @@ description: "What information NAS Player for Apple TV handles, where it is stor
 # Privacy Policy
 
 **Applies to**: NAS Player (tvOS · App Store name: Easy NAS Player TV)
-**Last updated**: 2026-11-18 **Version**: 1.2
+**Last updated**: 2026-12-16 **Version**: 1.3
 
 ---
 
@@ -22,7 +22,7 @@ The developer does not collect any user data.
 
 There is no developer-operated server, and the app has no network connection to the developer. Your data moves only between your Apple TV and the servers (NAS or file servers) you set up yourself. The developer has no access to it.
 
-NAS Player is **free, with no ads.** From version 1.2, Settings › Support Development offers optional donations (consumable in-app purchases), but a donation unlocks nothing (§6.1). It contains no advertising, analytics or crash-reporting SDK and does not track you.
+NAS Player has **no ads.** Browsing folders and viewing photos are free; from version 1.3, slideshows and video playback are available during a 3-month free trial and then with NAS Player Pro (in-app purchase) (§6.1). It contains no advertising, analytics or crash-reporting SDK and does not track you.
 It also has **no upload or download feature.** It reads photos and videos from your server to show and play them; it never downloads files to keep on Apple TV and never uploads data from Apple TV to a server.
 
 ## 2. Principles
@@ -91,11 +91,13 @@ The app communicates only with **servers you enter in its server settings**: Syn
 - On first connection to an SFTP server the app shows the host-key fingerprint and connects only if you trust it; if the key later changes, the connection is refused.
 - There is no developer-operated server, and the app sends no network requests to the developer. Apple system services (iCloud Key-Value Store, iCloud Photos, App Store) are handled by tvOS.
 
-### 6.1 In-app purchases (donations, 1.2) — Apple App Store
+### 6.1 In-app purchases (NAS Player Pro, 1.3) — Apple App Store
 
-- Every feature is free and there are no ads. In Settings › Support Development you can make one of three optional donations (Small Donation, Donation, Big Donation — consumable in-app purchases) to support development. A donation unlocks nothing; the screen simply says thank you.
-- All payments are processed by Apple through the App Store. Neither the app nor the developer receives your payment details, credit card number, Apple ID, or any other personal information about the buyer.
-- The app does not record donations anywhere — not on the device, in the Keychain, or in iCloud.
+- Browsing folders and viewing photos are free. Slideshows and video playback are available during the **3-month free trial** (a price-0 in-app item, once per Apple Account) or with **NAS Player Pro** (1-month or 1-year auto-renewable subscription, or a one-time lifetime purchase).
+- The trial, purchases, subscription renewals and restoring purchases are all handled by the Apple App Store. Neither the app nor the developer receives payment details, your Apple ID or other information that identifies the buyer.
+- To know your current access (trial, subscribed, lifetime), the app checks this app's purchases on the device with StoreKit. The trial start date also comes from these purchases (the day the trial item was obtained). The app does not record purchases anywhere else or send them to the developer.
+- Manage or cancel subscriptions in Apple TV Settings › Users and Accounts › Subscriptions.
+- The optional donations of 1.2 (consumable in-app purchases) are no longer sold from 1.3.
 
 ## 7. Security
 

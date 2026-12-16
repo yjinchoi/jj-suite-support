@@ -21,7 +21,7 @@ NAS Player lets you **browse and play the photos and videos on your NAS or file 
 It is the Apple TV edition of Easy NAS Photo Viewer for iPhone and iPad, **without upload or download** —
 files are never copied to Apple TV or sent to the NAS; the app shows and plays them where they are.
 
-- **Free · no ads · no in-app purchases**
+- **No ads** · browsing folders and viewing photos are free; slideshows and video playback need NAS Player Pro (1-month or 1-year subscription, or lifetime) after a 3-month free trial
 - Servers you can connect to: **Synology NAS** (DSM), **SMB shared folders** (Windows, macOS, NAS) and **SFTP servers**
 - Photos: full screen, previous/next with the remote, click menu (zoom in, zoom out, rotate), slideshow
 - Photos library (1.1): this Apple TV's photo library, albums and shared albums in the same screens and slideshow (read-only)
