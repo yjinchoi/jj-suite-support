@@ -119,6 +119,15 @@ Thumbnails and images are kept in memory only for a while and disappear when the
 
 Choose System, Light or Dark under **Settings → Appearance**.
 
+### Q. How do the free trial and NAS Player Pro work?
+
+Browsing folders and viewing photos are always free. Slideshows and video playback need **NAS Player Pro** after the **3-month free trial** (select "Start Free Trial" on the first-launch screen or in Settings → NAS Player Pro; once per Apple Account; never charged and never converts to a paid subscription). Choose a 1-month or 1-year subscription (auto-renewing) or a one-time lifetime purchase.
+
+- **Restore purchases**: after reinstalling or on another Apple TV, go to Settings → NAS Player Pro → "Restore Purchases".
+- **Cancel a subscription**: Apple TV Settings › Users and Accounts › Subscriptions. You keep access until the end of the period you paid for.
+- **Refunds and purchase history**: payments are handled by Apple — request them at [reportaproblem.apple.com](https://reportaproblem.apple.com).
+- The "Support Development" donations of 1.2 have been replaced by NAS Player Pro from 1.3.
+
 ### Q. Something went wrong. What should I send?
 
 **Settings → Diagnostics → Diagnostic log** shows recent activity. Apple TV has no share sheet, so the log cannot be exported —

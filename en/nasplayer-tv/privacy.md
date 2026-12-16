@@ -22,7 +22,7 @@ The developer does not collect any user data.
 
 There is no developer-operated server, and the app has no network connection to the developer. Your data moves only between your Apple TV and the servers (NAS or file servers) you set up yourself. The developer has no access to it.
 
-NAS Player has **no ads.** Browsing folders and viewing photos are free; from version 1.3, slideshows and video playback are available during a 3-month free trial and then with NAS Player Pro (in-app purchase) (§6.1). It contains no advertising, analytics or crash-reporting SDK and does not track you.
+NAS Player has **no ads.** From version 1.3 the app has paid features: browsing folders and viewing photos remain free, while slideshows and video playback are available during a 3-month free trial and then with **NAS Player Pro** (1-month or 1-year subscription, or a lifetime purchase, through Apple In-App Purchase) (§6.1). Payments are processed by Apple; the developer never receives payment details. It contains no advertising, analytics or crash-reporting SDK and does not track you.
 It also has **no upload or download feature.** It reads photos and videos from your server to show and play them; it never downloads files to keep on Apple TV and never uploads data from Apple TV to a server.
 
 ## 2. Principles
@@ -49,7 +49,7 @@ Items are stored with `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`. They a
 
 ### 3.2 App preferences (UserDefaults)
 
-Values such as appearance, sort order, view mode, grid columns, playback engine, subtitle style, video resume points and the last browsed location are kept in standard local storage (UserDefaults), accessible only to this app.
+Values such as appearance, sort order, view mode, grid columns, playback engine, subtitle style, video resume points, the last browsed location and whether the first-launch free-trial screen has been shown are kept in standard local storage (UserDefaults), accessible only to this app. Your NAS Player Pro access (trial, subscription, lifetime) is not stored separately; it is read from your App Store purchases each time the app starts (§6.1).
 
 ### 3.3 Images and temporary files
 
@@ -65,10 +65,10 @@ Values such as appearance, sort order, view mode, grid columns, playback engine,
 
 ## 4. What is written to iCloud — settings only
 
-When you change settings, the app writes some preferences to Apple's iCloud Key-Value Store (identifier `$(TeamIdentifierPrefix)com.nasplayer.tv`, used by this app only). **Version 1.0 does not read these values back on your other Apple TVs** — settings stay per device.
+When you change settings, the app writes some preferences to Apple's iCloud Key-Value Store (identifier `$(TeamIdentifierPrefix)com.nasplayer.tv`, used by this app only). **The current version (1.3) does not read these values back on your other Apple TVs** — settings stay per device.
 
 - Written: appearance, grid columns, NAS list sort field and direction, folder view mode, active profile identifier (UUID), skip interval, default playback engine, whether to show the playback picker, auto-play next video, upscaling/sharpening, slideshow interval. Because the app shares its settings format with the iPhone edition, two upload-related values (default upload folder path, auto-numbering on name conflict) are also written, although NAS Player has no upload feature.
-- Not written: all credentials including passwords, original photos and videos, video resume points, last location, recent folders, diagnostic logs.
+- Not written: all credentials including passwords, in-app purchase and trial information, original photos and videos, video resume points, last location, recent folders, diagnostic logs.
 - The data is kept in your iCloud account and the developer cannot access it. There is no in-app switch for this; nothing is written when you are signed out of iCloud.
 
 ## 5. Diagnostic log
@@ -93,11 +93,12 @@ The app communicates only with **servers you enter in its server settings**: Syn
 
 ### 6.1 In-app purchases (NAS Player Pro, 1.3) — Apple App Store
 
-- Browsing folders and viewing photos are free. Slideshows and video playback are available during the **3-month free trial** (a price-0 in-app item, once per Apple Account) or with **NAS Player Pro** (1-month or 1-year auto-renewable subscription, or a one-time lifetime purchase).
+- Browsing folders and viewing photos are free. Slideshows and video playback are available during the **3-month free trial** or with **NAS Player Pro** (1-month or 1-year auto-renewable subscription, or a one-time lifetime purchase).
+- The free trial is a price-0 in-app item you obtain by selecting "Start Free Trial", once per Apple Account. You are never charged for it and it never turns into a paid subscription. It lasts 3 months from the day you start it.
 - The trial, purchases, subscription renewals and restoring purchases are all handled by the Apple App Store. Neither the app nor the developer receives payment details, your Apple ID or other information that identifies the buyer.
 - To know your current access (trial, subscribed, lifetime), the app checks this app's purchases on the device with StoreKit. The trial start date also comes from these purchases (the day the trial item was obtained). The app does not record purchases anywhere else or send them to the developer.
 - Manage or cancel subscriptions in Apple TV Settings › Users and Accounts › Subscriptions.
-- The optional donations of 1.2 (consumable in-app purchases) are no longer sold from 1.3.
+- The "Support Development" donations of 1.2 (consumable in-app purchases) are no longer sold from 1.3. Past donations are not related to NAS Player Pro access.
 
 ## 7. Security
 
@@ -136,6 +137,7 @@ The developer does not collect personal information from anyone, including child
 - **Server profiles and credentials**: delete a profile under Settings → NAS profiles; its address, account details, 2FA token and recent folders are removed from the Keychain. Files on the server are not affected.
 - **Resume history**: Settings → Data → Clear resume history.
 - **Image cache**: Settings → Data → Clear image cache (memory only; also cleared when the app closes).
+- **In-app purchases, trial and subscriptions**: these records are kept by Apple in your Apple Account, not by the developer. They remain if you delete the app; after reinstalling, use Settings → NAS Player Pro → "Restore Purchases". Cancel subscriptions in Apple TV Settings › Users and Accounts › Subscriptions; for purchase history or refunds, contact Apple (reportaproblem.apple.com).
 - **Diagnostic log**: clear the on-screen entries under Settings → Diagnostics → Diagnostic log.
 - **Deleting the app** removes the settings and files in its container. tvOS does not guarantee that Keychain items are removed with the app, so delete your profiles in the app first to be sure. Settings already written to iCloud may remain in your iCloud account.
 
