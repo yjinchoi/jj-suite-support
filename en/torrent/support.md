@@ -11,7 +11,7 @@ description: "Help for Easy NAS Download Manager and how to contact the develope
 
 # Support
 
-**Applies to**: Easy NAS Download Manager (iOS) **Version**: 1.0
+**Applies to**: Easy NAS Download Manager (iOS) **Version**: 1.1
 
 ---
 
@@ -27,7 +27,6 @@ of them requires the others.
 | **Easy NAS Download Manager** (Home Screen: `Downloads`) | Remotely manage Download Station on the Synology NAS you own | **Yes (required)** |
 
 The three apps **do not share credentials or settings.** Each is configured separately (see FAQ).
-The only thing they share on the same device is the ad-free purchase status.
 
 ---
 
@@ -46,7 +45,7 @@ The only thing they share on the same device is the ad-free purchase status.
 The developer does not. There is no developer-operated server and the app sends the developer
 no requests. No analytics SDK and no third-party crash reporting.
 
-The apps are free and show **Google AdMob ads**; to load them, the Google SDK inside the app sends
+The apps show **Google AdMob ads**; to load them, the Google SDK inside the app sends
 some device data to Google. On first launch iOS shows a **tracking permission** prompt once — allow it
 and you may see ads matched to your interests (using the advertising identifier); don't, and you see
 non-personalized ads only. Either way the app works the same and shows the same number of ads. See the
@@ -56,7 +55,47 @@ Privacy Policy for details.
 
 Use this app's switch in **iOS Settings › Privacy & Security › Tracking**. Turn it off and later ad
 requests are non-personalized. In the European Economic Area, the UK and similar regions you can also
-change your Google ad consent in the app under **Settings → Remove Ads → Ad Privacy Settings**.
+change your Google ad consent in the app under **Settings → Remove Ads → Ad Privacy Choices**.
+
+### Q. Is it really free? When do ads appear?
+
+Yes. In all three apps **every feature is free with no limits, and the apps show ads.** A full-screen ad
+appears right before certain actions start; close it and the action continues. No ad appears when you open
+the app. To use an app without ads, buy Remove Ads as an in-app purchase (below).
+
+- Right before a download task is added
+
+In the EEA, the UK, Switzerland and similar regions, Google's consent form appears first at launch; you can
+change your choice in **Settings → Remove Ads → Ad Privacy Choices**. You can change tracking permission in
+the device's Settings → Privacy & Security → Tracking.
+
+### Q. Can I remove the ads?
+
+Yes. Buy Remove Ads as an in-app purchase in **Settings → Remove Ads** to use the app without ads. Every feature stays the same.
+
+- **Remove Ads for 1 Month** and **Remove Ads for 1 Year** are auto-renewable subscriptions. They renew for
+  the same period and price unless cancelled at least 24 hours before the current period ends.
+- **Remove Ads Forever** is a one-time purchase and does not renew.
+
+Prices are shown in your local currency on that screen. Apple handles payment; the app and the developer
+receive no payment information.
+
+### Q. I bought Remove Ads, but ads appear on another device or after reinstalling
+
+Sign in with the same Apple Account and tap **Settings → Remove Ads → Restore Purchases**. The app checks
+your purchase on the device with the App Store only, so no separate sign-in is needed. Family members
+using **Family Sharing** can do the same.
+
+### Q. How do I cancel or change my subscription?
+
+Use **Settings → Remove Ads → Manage or Cancel Subscription**, or the device's Settings → Apple Account →
+Subscriptions. After you cancel, ads stay off until the end of the period you've already paid for. Refunds
+are requested from Apple (reportaproblem.apple.com).
+
+### Q. Does Remove Ads bought in one app apply to the others?
+
+**No.** Remove Ads applies **only to the app you bought it in.** The developer's other apps are purchased
+separately.
 
 ### Q. Do my settings sync between iPhone and iPad?
 
@@ -81,8 +120,7 @@ can remain:
 - Settings already synchronized to iCloud may still exist on your other devices signed into the
   same Apple ID.
 - iOS does not guarantee that deleting an app deletes its Keychain items. To be sure a stored
-  account is gone, delete the profile inside the app first. The ad-free purchase record stays for
-  the other two apps.
+  account is gone, delete the profile inside the app first.
 
 ### Q. How do I clear stored data from inside the app?
 
@@ -109,8 +147,7 @@ welcome to write in without attaching one.
 ### Q. All three apps use the same NAS — why configure each one separately?
 
 That is deliberate. The three apps **do not share the Keychain store that holds credentials**; each
-has its own access group so that no app can read another's credentials (the only record all three
-read is the ad-free purchase status). The cost is entering the NAS address,
+has its own access group so that no app can read another's credentials. The cost is entering the NAS address,
 account, two-factor settings, and certificate trust once per app.
 
 ---
