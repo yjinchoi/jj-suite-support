@@ -21,7 +21,7 @@ NAS Player lets you **browse and play the photos and videos on your NAS or file 
 It is the Apple TV edition of Easy NAS Photo Viewer for iPhone and iPad, **without upload or download** —
 files are never copied to Apple TV or sent to the NAS; the app shows and plays them where they are.
 
-- **Free · no ads · no in-app purchases**
+- **No ads** · browsing folders and viewing photos are free; slideshows and video playback need NAS Player Pro (1-month or 1-year subscription, or lifetime) after a 3-month free trial
 - Servers you can connect to: **Synology NAS** (DSM), **SMB shared folders** (Windows, macOS, NAS) and **SFTP servers**
 - Photos: full screen, previous/next with the remote, click menu (zoom in, zoom out, rotate), slideshow
 - Photos library (1.1): this Apple TV's photo library, albums and shared albums in the same screens and slideshow (read-only)
@@ -118,6 +118,15 @@ Thumbnails and images are kept in memory only for a while and disappear when the
 ### Q. The app is always light / always dark
 
 Choose System, Light or Dark under **Settings → Appearance**.
+
+### Q. How do the free trial and NAS Player Pro work?
+
+Browsing folders and viewing photos are always free. Slideshows and video playback need **NAS Player Pro** after the **3-month free trial** (select "Start Free Trial" on the first-launch screen or in Settings → NAS Player Pro; once per Apple Account; never charged and never converts to a paid subscription). Choose a 1-month or 1-year subscription (auto-renewing) or a one-time lifetime purchase.
+
+- **Restore purchases**: after reinstalling or on another Apple TV, go to Settings → NAS Player Pro → "Restore Purchases".
+- **Cancel a subscription**: Apple TV Settings › Users and Accounts › Subscriptions. You keep access until the end of the period you paid for.
+- **Refunds and purchase history**: payments are handled by Apple — request them at [reportaproblem.apple.com](https://reportaproblem.apple.com).
+- The "Support Development" donations of 1.2 have been replaced by NAS Player Pro from 1.3.
 
 ### Q. Something went wrong. What should I send?
 
